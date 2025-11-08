@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cüzdanım - Network Security Configuration -->
+<!-- Enforces HTTPS-only connections and prevents cleartext traffic -->
+<network-security-config>
+    <!-- Disable cleartext traffic globally -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <!-- Trust system certificates -->
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    
+    <!-- Production API domain -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.cuzdanim.app</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+        
+        <!-- SSL Pinning (optional, requires custom implementation) -->
+        <!-- Uncomment and add your certificate pins in production -->
+        <!--
+        <pin-set expiration="2025-12-31">
+            <pin digest="SHA-256">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</pin>
+            <pin digest="SHA-256">BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=</pin>
+        </pin-set>
+        -->
+    </domain-config>
+    
+    <!-- Development/Staging (REMOVE IN PRODUCTION!) -->
+    <!-- Uncomment for local development only -->
+    <!--
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <domain includeSubdomains="true">192.168.1.0/24</domain>
+    </domain-config>
+    -->
+    
+    <!-- Debug (REMOVE IN PRODUCTION!) -->
+    <!-- This allows cleartext for debugging with tools like Charles Proxy -->
+    <!-- <debug-overrides>
+        <trust-anchors>
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides> -->
+</network-security-config>
+
